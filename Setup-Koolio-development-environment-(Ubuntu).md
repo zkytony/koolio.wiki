@@ -91,4 +91,9 @@ Koolio uses NginX and Unicorn for production server. The setup for production en
 Now, try starting up the default WEBrick server in development mode, simply:
 ```bash
 rails server
+=> Booting WEBrick
+=> Rails 4.2.1 application starting in development on http://localhost:3000
+=> Run `rails server -h` for more startup options
+=> Ctrl-C to shutdown server
+...
 ```
