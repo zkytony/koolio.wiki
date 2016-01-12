@@ -24,7 +24,7 @@ Install PostgreSQL 9.3.x
 sudo apt-get install postgresql-9.3
 sudo apt-get install postgresql-contrib
 ```
-The second package is needed by the `pg_search` gem.
+The second package is needed by the `pg_search` gem. 
 
 ### Setup the repository:
 ```
@@ -50,6 +50,11 @@ test:
   username: PSQL_USERNAME
   password: PSQL_PASSWORD
 
+```
+Note, the default local authentication method for PostgreSQL is peer authentication, which uses system's username. If you are using this method, then in the `database.yml` file you would put your system's username as the "username" here. The password could be set inside the `psql` command line interface like this:
+
+```
+ALTER ROLE _username_ WITH PASSWORD 'password';
 ```
 
 Create secret keys by running this command:
