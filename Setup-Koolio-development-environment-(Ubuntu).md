@@ -13,13 +13,13 @@ Next, install ruby 2.2.1, which is the version used when developing koolio:
 rvm install 2.2.1
 ```
 
-Install bundle command and rails (4.2.1):
+_Install bundle command and rails_ (4.2.1):
 ```bash
 gem install bundler
 gem install rails --version 4.2.1
 ```
 
-Install PostgreSQL 9.3.x
+_Install PostgreSQL_ 9.3.x
 ```
 sudo apt-get install postgresql-9.3
 sudo apt-get install postgresql-contrib
@@ -31,7 +31,7 @@ The second package is needed by the `pg_search` gem.
 git clone https://github.com/zkytony/koolio/
 ```
 
-Create and configure the database.yml file:
+_Create and configure the database.yml file:_
 ```yml
 # config/database.yml
 development:
@@ -57,7 +57,7 @@ Note, the default local authentication method for PostgreSQL is peer authenticat
 ALTER ROLE _username_ WITH PASSWORD 'password';
 ```
 
-Create secret keys by running this command:
+_Create secret keys_ by running this command:
 ```
 rake secret
 ```
@@ -71,7 +71,7 @@ test:
   secret_key_base: YOUR_KEY
 ```
 
-Install dependencies by running:
+_Install dependencies_ by running:
 ```bash
 bundle install
 ```
@@ -80,7 +80,7 @@ If there is an error about installing `pg` gem, probably your machine didn't ins
 sudo apt-get install libq-dev
 ```
 
-Install ImageMagick, for image processing:
+_Install ImageMagick_, for image processing:
 ```bash
 sudo apt-get install imagemagick
 ```
