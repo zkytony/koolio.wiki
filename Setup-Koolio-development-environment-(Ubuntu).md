@@ -93,6 +93,18 @@ rake db:setup
 
 Koolio uses NginX and Unicorn for production server. The setup for production environment is not covered here. Please refer to the other wiki page.
 
+Finally, open `config/general.yml`, and you will see:
+```yaml
+# General settings
+ENABLE_MAILER: 'on'
+# Storage type for carrierwave uploader. The value can either
+# be 'fog' or 'file'. If it is set to 'fog', you will need
+# to provide the appropriate configurations for the remote
+# storage that you are using.
+STORAGE_TYPE: fog
+```
+If you would like to disable mailer functionality, change `ENABLE_MAILER` to `'off'`. If you want to store the uploaded files locally, change `STOREAE_TYPE` to `file`
+
 Now, try starting up the default WEBrick server in development mode, simply:
 ```bash
 rails server
