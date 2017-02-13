@@ -221,7 +221,7 @@ Create a script and open it for editing with this command (replace the highlight
 sudo emacs /etc/init.d/unicorn_appname
 ```
 Copy and paste the following code block into it, and be sure to substitute USER and APP_NAME (highlighted) with the appropriate values:
-```
+```bash
 #!/bin/sh
 
 ### BEGIN INIT INFO
@@ -310,12 +310,13 @@ Now your Rails application's production environment is running under Unicorn, an
 Install Nginx using apt-get:
 ```
 sudo apt-get install nginx
-``
+```
 Now open the default server block with a text editor:
 ```
 sudo emacs /etc/nginx/sites-available/default
 ```
 Replace the contents of the file with the following code block. Be sure to replace the the highlighted parts with the appropriate username and application name:
+
 ```
 upstream app {
     # Path to Unicorn SOCK file, as defined previously
@@ -342,6 +343,7 @@ server {
     keepalive_timeout 10;
 }
 ```
+
 Save and exit. This configures Nginx as a reverse proxy, so HTTP requests get forwarded to the Unicorn application server via a Unix socket. Feel free to make any changes as you see fit.
 
 Restart Nginx to put the changes into effect:
