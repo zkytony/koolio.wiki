@@ -1,1 +1,2 @@
-Welcome to the koolio wiki!
+Welcome to the Koolio.io wiki!
+
