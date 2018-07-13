@@ -23,6 +23,11 @@ sudo apt-get install libsqlite3-dev
 sudo gem install sqlite3
 ```
 
+5. Install nodejs (runtime JavaScript):
+```
+sudo apt-get install nodejs
+```
+
 
 ### Run the App
 1. Clone the repo
