@@ -73,3 +73,14 @@ AWS_SECRET_ACCESS_KEY: none
 AWS_S3_BUCKET: none
 ```
 
+4. Install imagemagick
+```
+sudo apt-get install imagemagick
+```
+
+5. Setup datbasa
+```
+rake db:migrate
+rake db:setup
+```
+
