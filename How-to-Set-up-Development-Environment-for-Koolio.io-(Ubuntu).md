@@ -21,3 +21,15 @@ sudo apt-get install ruby-full build-essential
 sudo apt-get install rubygems
 ```
 
+4. Install rails, sqlite, and its ruby gem.
+```
+sudo gem install rails
+sudo apt-get install libsqlite3-dev
+sudo gem install sqlite3
+```
+5. Check rails version
+```
+$ rails --version
+Rails 5.2.0
+```
+
