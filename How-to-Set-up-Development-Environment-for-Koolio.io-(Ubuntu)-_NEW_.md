@@ -101,4 +101,7 @@ Shoulda::Matchers.configure do |config|
   end
 end
 ```
-
+7. Run RSpec tests
+```
+rspec spec/models
+```
