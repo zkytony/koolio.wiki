@@ -108,3 +108,12 @@ rspec spec/models
 8. Configure e-mail service (for Gandi):
 
 Refer to [https://wiki.gandi.net/en/simple/smtp](https://wiki.gandi.net/en/simple/smtp)
+
+```
+NOTIFICATION_EMAIL: 'donotreply@koolio.io'
+MAILER_ADDR: 'mail.gandi.net'
+MAILER_PORT: '465'
+MAILER_DOMAIN: 'koolio.io'
+MAILER_USERNAME: 'donotreply@koolio.io'
+MAILER_PASSWORD: PASSWORD
+```
