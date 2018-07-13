@@ -30,7 +30,7 @@ sudo gem install sqlite3
 git clone git@github.com:zkytony/koolio.git
 ```
 
-2. Run bundle
+2. Setup and Configurations
 ```
 sudo bundle install
 ```
@@ -82,5 +82,23 @@ sudo apt-get install imagemagick
 ```
 rake db:migrate
 rake db:setup
+```
+
+6. Setup RSpec for testing. In `Gemfile`, use the following specifications for RSpec and Shoulda-Matchers:
+```ruby
+gem 'rspec-rails', '~> 3.4', '>= 3.4.2'
+gem 'shoulda-matchers', '~> 3.1', '>= 3.1.1'
+``` 
+In `spec/rails_helper.rb`, add the following
+```ruby
+require 'rspec/rails'
+require 'shoulda/matchers'
+...
+Shoulda::Matchers.configure do |config|
+  config.integrate do |with|
+    with.test_framework :rspec
+    with.library :rails
+  end
+end
 ```
 
