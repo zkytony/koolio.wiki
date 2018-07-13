@@ -1,3 +1,5 @@
+Got some time in the summer so I'd like to have this web-app running again.
+
 ### Clone the repo
 ```
 git clone git@github.com:zkytony/koolio.git
