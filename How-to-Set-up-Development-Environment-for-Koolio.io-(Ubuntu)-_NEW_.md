@@ -109,7 +109,7 @@ rspec spec/models
 
 Refer to [https://wiki.gandi.net/en/simple/smtp](https://wiki.gandi.net/en/simple/smtp)
 
-```
+```yaml
 NOTIFICATION_EMAIL: 'donotreply@koolio.io'
 MAILER_ADDR: 'mail.gandi.net'
 MAILER_PORT: '465'
