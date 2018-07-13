@@ -105,3 +105,6 @@ end
 ```
 rspec spec/models
 ```
+8. Configure e-mail service (for Gandi):
+
+Refer to [https://wiki.gandi.net/en/simple/smtp](https://wiki.gandi.net/en/simple/smtp)
