@@ -55,7 +55,10 @@ Try now if you can run the `bundle` command, both with and without `sudo`. If yo
 $ echo 'echo $PATH' | sh
 $ echo 'echo $PATH' | sudo sh
 ```
-to check if there is any difference. Normally, there is a difference, and that's fine. But if you want to include `bundle` in the `$PATH` for sudo,
+to check if there is any difference. To resolve this, the simplest way is to add an alias for `sudo` in `.bashrc` as follows:
+```
+alias sudo='sudo env PATH=$PATH'
+```
 
 ## Create Rails Application
 
