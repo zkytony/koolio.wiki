@@ -46,7 +46,7 @@ Install rails
 ```
 gem install rails
 ```
-(**new tip**) Remember to **rehash**! Otherwise you may get an error about `bad interpreter`.
+(**new tip**) Remember to **rehash**! Otherwise you may get an error about `bad interpreter` with a path to some ruby binary.
 ```
 rbenv rehash
 ```
@@ -59,7 +59,7 @@ to check if there is any difference. To resolve this, the simplest way is to add
 ```
 alias sudo='sudo env PATH=$PATH'
 ```
-A perhaps better approach, which also solves a problem I encountered in the later Unicorn steps, is to add the specific paths you want to add into root `$PATH` by logging in as the root and then edit its own `.bashrc` file:
+Another approach is to add the specific paths you want to add into root `$PATH` by logging in as the root and then edit its own `.bashrc` file:
 ```
 $ sudo su
 root$ emacs .bashrc
@@ -70,7 +70,7 @@ export PATH="/home/USER/.rbenv/bin:/home/USER/.rbenv/shims:$PATH"
 eval "$(rbenv init -)"
 export PATH="/home/USER/.rbenv/plugins/ruby-build/bin:$PATH"
 ```
-Also, if not yet, run `rbenv rehash` as the root user. Otherwise `bundle` or `rails` may fail due to a `bad interpreter` error.
+Also, if not yet, run `rbenv rehash` as the root user. Otherwise `bundle` or `rails` may fail due to a `bad interpreter` error as mentioned above.
 
 ## Create Rails Application
 
@@ -312,7 +312,7 @@ ENV="production"
 
 # environment settings
 PATH="/home/$USER/.rbenv/shims:/home/$USER/.rbenv/bin:$PATH"
-CMD="cd $APP_ROOT && bundle exec unicorn -c config/unicorn.rb -E $ENV -D"
+CMD="export PATH=$PATH && cd $APP_ROOT && bundle exec unicorn -c config/unicorn.rb -E $ENV -D"
 PID="$APP_ROOT/shared/pids/unicorn.pid"
 OLD_PID="$PID.oldbin"
 
@@ -360,6 +360,8 @@ esac
 ```
 Save and exit. This will allow you to use service `unicorn_appname` to start and stop your Unicorn and your Rails application.
 
+**Note** In the previous version of the above init script, `export PATH=$PATH` was not there for `CMD`. However, I found that if we don't set the `PATH` in that way, `su - $USER -c "$CMD"` in the start option will for some reason disregard the setting of any `$PATH` (in the `.bashrc` of both root and user), which will lead to the old problem of `bad interpreter` since the path for `bundle` is not pointing to the one in `.rbenv/shims`.
+
 Update the script's permissions and enable Unicorn to start on boot:
 ```
 sudo chmod 755 /etc/init.d/unicorn_appname
@@ -370,28 +372,6 @@ Let's start it now:
 sudo service unicorn_appname start
 ```
 Now your Rails application's production environment is running under Unicorn, and it's listening on the `shared/sockets/unicorn.socksocket`. Before your application will be accessible to an outside user, you must set up the Nginx reverse proxy.
-
-(**new tip**) One thing that drove me crazy is the error message `unicorn_koolio[2162]: -su: /usr/local/bin/bundle: /usr/bin/ruby2.3: bad interpreter: No such file or directory`:
-```
-sudo service unicorn_koolio status 
-● unicorn_koolio.service - LSB: starts the unicorn app server
-   Loaded: loaded (/etc/init.d/unicorn_koolio; bad; vendor preset: enabled)
-   Active: failed (Result: exit-code) since Sat 2018-07-14 08:44:33 UTC; 21min ago
-     Docs: man:systemd-sysv-generator(8)
-  Process: 2162 ExecStart=/etc/init.d/unicorn_koolio start (code=exited, status=126)
-
-Jul 14 08:44:33 ip-172-31-94-85 systemd[1]: Starting LSB: starts the unicorn app server...
-Jul 14 08:44:33 ip-172-31-94-85 unicorn_koolio[2162]: Starting koolio
-Jul 14 08:44:33 ip-172-31-94-85 su[2163]: Successful su for ubuntu by root
-Jul 14 08:44:33 ip-172-31-94-85 su[2163]: + ??? root:ubuntu
-Jul 14 08:44:33 ip-172-31-94-85 su[2163]: pam_unix(su:session): session opened for user ubuntu by (uid=0)
-Jul 14 08:44:33 ip-172-31-94-85 unicorn_koolio[2162]: -su: /usr/local/bin/bundle: /usr/bin/ruby2.3: bad interpreter: No such file or directory
-Jul 14 08:44:33 ip-172-31-94-85 systemd[1]: unicorn_koolio.service: Control process exited, code=exited status=126
-Jul 14 08:44:33 ip-172-31-94-85 systemd[1]: Failed to start LSB: starts the unicorn app server.
-Jul 14 08:44:33 ip-172-31-94-85 systemd[1]: unicorn_koolio.service: Unit entered failed state.
-Jul 14 08:44:33 ip-172-31-94-85 systemd[1]: unicorn_koolio.service: Failed with result 'exit-code'.
-```
-This is probably due to the installation of rbenv. But there's no way to tell. Even though I edited the `~/.bashrc` for root and ran `rbenv rehash` as root (I even tried running `bundle` as root and it works), this error message still occurs. What to do?
 
 ## Install and Configure Nginx
 
