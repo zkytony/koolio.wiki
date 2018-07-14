@@ -424,6 +424,17 @@ http://server_public_IP/tasks
 ```
 You should see the same page that you saw the first time you tested your application, but now it's being served through Nginx and Unicorn.
 
+## Configure Mailer
+In `~/.rbenv-vars`, add the following environment variables for mailer configuration (for Gandi):
+```yaml
+KOOLIO_NOTIFICATION_EMAIL='donotreply@koolio.io'
+KOOLIO_MAILER_ADDR='mail.gandi.net'
+KOOLIO_MAILER_PORT='465'
+KOOLIO_MAILER_DOMAIN='koolio.io'
+KOOLIO_MAILER_USERNAME='donotreply@koolio.io'
+KOOLIO_MAILER_PASSWORD=PASSWORD
+```
+
 ## Conclusion
 
 Congratulations! You have deployed the production environment of your Ruby on Rails application using Nginx and Unicorn.
