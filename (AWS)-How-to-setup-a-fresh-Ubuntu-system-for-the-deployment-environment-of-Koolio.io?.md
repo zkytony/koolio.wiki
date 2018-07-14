@@ -33,7 +33,7 @@ Select that version
 ```
 rbenv global 2.3.7
 ```
-Now `.rbenv/shims/ruby` should point to the ruby 2.3.7.
+(**my tip**) Now `.rbenv/shims/ruby` should point to the ruby 2.3.7.
 Make sure that `.rbenv/shims` is in `$PATH`. If not, append to `.bashrc`:
 ```shell
 export PATH="$HOME/.rbenv/shims:$PATH"
@@ -50,6 +50,12 @@ Remember to **rehash**! Otherwise you may get an error about `bad interpreter`.
 ```
 rbenv rehash
 ```
+Try now if you can run the `bundle` command, both with and without `sudo`. If you get `sudo: unable to execute /usr/local/bin/bundle: No such file or directory` in sudo but not otherwise, then the `$PATH` for your sudo commands is different and does not include the `bundle` executable. According to [this](https://stackoverflow.com/questions/22456998/why-is-sudo-bundle-command-not-found), you can run:
+```
+$ echo 'echo $PATH' | sh
+$ echo 'echo $PATH' | sudo sh
+```
+to check if there is any difference. Normally, there is a difference, and that's fine. But if you want to include `bundle` in the `$PATH` for sudo,
 
 ## Create Rails Application
 
