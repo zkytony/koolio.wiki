@@ -46,7 +46,7 @@ Install rails
 ```
 gem install rails
 ```
-**Remember** to rehash! Otherwise you may get an error about `bad interpreter`:
+Remember to **rehash**! Otherwise you may get an error about `bad interpreter`.
 ```
 rbenv rehash
 ```
