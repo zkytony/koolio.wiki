@@ -1,12 +1,8 @@
-First of all, I would say that at some point I will create bash scripts that do these installations and configurations automatically.
-
-The following is from my old notes. I'll update this when I have time. But the general steps should be the same.
-
 # How To Deploy a Rails App with Unicorn and Nginx on Ubuntu 14.04
 
 ## Introduction
 
-When you are ready to deploy your Ruby on Rails application, there are many valid setups to consider. This tutorial will help you deploy the production environment of your Ruby on Rails application, with **PostgreSQL** as the database, using **Unicorn** and **Nginx** on _Ubuntu 14.04_.
+When you are ready to deploy your Ruby on Rails application, there are many valid setups to consider. This tutorial will help you deploy the production environment of your Ruby on Rails application, with **PostgreSQL** as the database, using **Unicorn** and **Nginx** on _Ubuntu 14.04_, or _Ubuntu 16.04_.
 
 Unicorn is an application server, like Passenger or Puma, that enables your Rails application to process requests concurrently. As Unicorn is not designed to be accessed by users directly, we will use Nginx as a reverse proxy that will buffer requests and responses between users and your Rails application.
 Prerequisites
@@ -16,6 +12,44 @@ This tutorial assumes that you have an Ubuntu 14.04 server with the following so
 * PostgreSQL with Rails [link](https://www.digitalocean.com/community/tutorials/how-to-use-postgresql-with-your-ruby-on-rails-application-on-ubuntu-14-04)
 
 If you do not have that set up already, follow the tutorials that are linked above. We will assume that your user is called **deploy**. Also, this tutorial does not cover how to set up your development or test environments. If you need help with that, follow the example in the PostgreSQL with Rails tutorial.
+
+#### Excerpt from the tutorial for Ruby on Rails installation using rbenv:
+Follow the following steps to install rbenv
+```shell
+$ cd
+$ git clone git://github.com/sstephenson/rbenv.git .rbenv
+$ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+$ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+
+$ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+$ echo 'export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"' >> ~/.bashrc
+$ source ~/.bashrc
+```
+Install ruby. Pick a version (e.g. 2.3.7):
+```
+rbenv install -v 2.3.7
+```
+Select that version
+```
+rbenv global 2.3.7
+```
+Now `.rbenv/shims/ruby` should point to the ruby 2.3.7.
+Make sure that `.rbenv/shims` is in `$PATH`. If not, append to `.bashrc`:
+```shell
+export PATH="$HOME/.rbenv/shims:$PATH"
+```
+Install bundler
+```
+gem install bundler
+```
+Install rails
+```
+gem install rails
+```
+**Remember** to rehash! Otherwise you may get an error about `bad interpreter`:
+```
+rbenv rehash
+```
 
 ## Create Rails Application
 
