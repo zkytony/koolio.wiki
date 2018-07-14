@@ -440,12 +440,4 @@ KOOLIO_MAILER_DOMAIN='koolio.io'
 KOOLIO_MAILER_USERNAME='donotreply@koolio.io'
 KOOLIO_MAILER_PASSWORD=PASSWORD
 ```
-And, in `config/local_env.yml`, add the following:
-```yaml
-NOTIFICATION_EMAIL: '<%= ENV['KOOLIO_NOTIFICATION_EMAIL'] %>'
-MAILER_ADDR: '<%= ENV['KOOLIO_MAILER_ADDR'] %>'
-MAILER_PORT: '<%= ENV['KOOLIO_MAILER_PORT'] %>'
-MAILER_DOMAIN: '<%= ENV['KOOLIO_MAILER_DOMAIN'] %>'
-MAILER_USERNAME: '<%= ENV['KOOLIO_MAILER_USERNAME'] %>'
-MAILER_PASSWORD: '<%= ENV['KOOLIO_MAILER_PASSWORD'] %>'
-```
+You should **not** have these variable configurations in `config/local_env.yml`.
