@@ -1,4 +1,4 @@
-# How To Deploy a Rails App with Unicorn and Nginx on Ubuntu 14.04
+# How To Deploy a Rails App with Unicorn and Nginx on Ubuntu 14.04/16.04
 
 ## Introduction
 
@@ -180,6 +180,18 @@ To test out if your application works, you can run the production environment, a
 ```
 RAILS_ENV=production rails server --binding=server_public_IP
 ```
+**Note** The above command failed with an error `EADDRNOTAVAIL`, even though I used the public IP address of my AWS EC2 instance. What worked is to use 0.0.0.0 instead. The IP address 0.0.0.0 means (according to [StackExchange](https://superuser.com/questions/949428/whats-the-difference-between-127-0-0-1-and-0-0-0-0)
+> In the context of a route entry, 0.0.0.0 usually means the default route.
+> In the context of servers, 0.0.0.0 means "all IPv4 addresses on the local machine". If a host has two ip addresses, 192.168.1.1 and 10.1.2.1, and a server running on the host listens on 0.0.0.0, it will be reachable at both of those IPs.
+So what worked was:
+```
+RAILS_ENV=production rails server -b 0.0.0.0
+```
+Make sure that in the Security Group of the EC2 instance, there is an entry:
+* Type: Custom TCP Rule
+* Protocol: TCP
+* Port Range: 3000
+* Source: (Custom IP, or Anywhere).
 
 Now visit this URL in a web browser:
 ```
