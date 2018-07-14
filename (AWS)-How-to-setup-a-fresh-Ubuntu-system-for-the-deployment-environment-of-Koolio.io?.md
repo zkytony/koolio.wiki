@@ -383,19 +383,19 @@ Now open the default server block with a text editor:
 ```
 sudo emacs /etc/nginx/sites-available/default
 ```
-Replace the contents of the file with the following code block. Be sure to replace the the highlighted parts with the appropriate username and application name:
+Replace the contents of the file with the following code block. Be sure to replace the the highlighted parts (DEPLY and APPNAME) with the appropriate username and application name:
 
 ```
 upstream app {
     # Path to Unicorn SOCK file, as defined previously
-    server unix:/home/deploy/appname/shared/sockets/unicorn.sock fail_timeout=0;
+    server unix:/home/DEPLY/APPNAME/shared/sockets/unicorn.sock fail_timeout=0;
 }
 
 server {
     listen 80;
     server_name localhost;
 
-    root /home/deploy/appname/public;
+    root /home/DEPLY/APPNAME/public;
 
     try_files $uri/index.html $uri @app;
 
