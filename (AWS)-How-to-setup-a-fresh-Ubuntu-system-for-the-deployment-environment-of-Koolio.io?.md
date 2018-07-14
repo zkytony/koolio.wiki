@@ -33,7 +33,7 @@ Select that version
 ```
 rbenv global 2.3.7
 ```
-(**my tip**) Now `.rbenv/shims/ruby` should point to the ruby 2.3.7.
+(**new tip**) Now `.rbenv/shims/ruby` should point to the ruby 2.3.7.
 Make sure that `.rbenv/shims` is in `$PATH`. If not, append to `.bashrc`:
 ```shell
 export PATH="$HOME/.rbenv/shims:$PATH"
@@ -46,11 +46,11 @@ Install rails
 ```
 gem install rails
 ```
-Remember to **rehash**! Otherwise you may get an error about `bad interpreter`.
+(**new tip**) Remember to **rehash**! Otherwise you may get an error about `bad interpreter`.
 ```
 rbenv rehash
 ```
-Try now if you can run the `bundle` command, both with and without `sudo`. If you get `sudo: unable to execute /usr/local/bin/bundle: No such file or directory` in sudo but not otherwise, then the `$PATH` for your sudo commands is different and does not include the `bundle` executable. According to [this](https://stackoverflow.com/questions/22456998/why-is-sudo-bundle-command-not-found), you can run:
+(**new tip**) Try now if you can run the `bundle` command, both with and without `sudo`. If you get `sudo: unable to execute /usr/local/bin/bundle: No such file or directory` in sudo but not otherwise, then the `$PATH` for your sudo commands is different and does not include the `bundle` executable. According to [this](https://stackoverflow.com/questions/22456998/why-is-sudo-bundle-command-not-found), you can run:
 ```
 $ echo 'echo $PATH' | sh
 $ echo 'echo $PATH' | sudo sh
@@ -59,6 +59,18 @@ to check if there is any difference. To resolve this, the simplest way is to add
 ```
 alias sudo='sudo env PATH=$PATH'
 ```
+A perhaps better approach, which also solves a problem I encountered in the later Unicorn steps, is to add the specific paths you want to add into root `$PATH` by logging in as the root and then edit its own `.bashrc` file:
+```
+$ sudo su
+root$ emacs .bashrc
+```
+Append these lines (USER is the user who installed rbenv):
+```
+export PATH="/home/USER/.rbenv/bin:/home/USER/.rbenv/shims:$PATH"
+eval "$(rbenv init -)"
+export PATH="/home/USER/.rbenv/plugins/ruby-build/bin:$PATH"
+```
+Also, if not yet, run `rbenv rehash` as the root user. Otherwise `bundle` or `rails` may fail due to a `bad interpreter` error.
 
 ## Create Rails Application
 
