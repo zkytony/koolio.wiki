@@ -424,9 +424,15 @@ http://server_public_IP/tasks
 ```
 You should see the same page that you saw the first time you tested your application, but now it's being served through Nginx and Unicorn.
 
+## Conclusion
+
+Congratulations! You have deployed the production environment of your Ruby on Rails application using Nginx and Unicorn.
+If you are looking to improve your production Rails application deployment, you should check out our tutorial series on How To Use Capistrano to Automate Deployments. The series is based on CentOS, but it should still be helpful in automating your deployments.
+
+# _Appendix_
 ## Configure Mailer
 In `~/.rbenv-vars`, add the following environment variables for mailer configuration (for Gandi):
-```yaml
+```python
 KOOLIO_NOTIFICATION_EMAIL='donotreply@koolio.io'
 KOOLIO_MAILER_ADDR='mail.gandi.net'
 KOOLIO_MAILER_PORT='465'
@@ -434,8 +440,12 @@ KOOLIO_MAILER_DOMAIN='koolio.io'
 KOOLIO_MAILER_USERNAME='donotreply@koolio.io'
 KOOLIO_MAILER_PASSWORD=PASSWORD
 ```
-
-## Conclusion
-
-Congratulations! You have deployed the production environment of your Ruby on Rails application using Nginx and Unicorn.
-If you are looking to improve your production Rails application deployment, you should check out our tutorial series on How To Use Capistrano to Automate Deployments. The series is based on CentOS, but it should still be helpful in automating your deployments.
+And, in `config/local_env.yml`, add the following:
+```yaml
+NOTIFICATION_EMAIL: '<%= ENV['KOOLIO_NOTIFICATION_EMAIL'] %>'
+MAILER_ADDR: '<%= ENV['KOOLIO_MAILER_ADDR'] %>'
+MAILER_PORT: '<%= ENV['KOOLIO_MAILER_PORT'] %>'
+MAILER_DOMAIN: '<%= ENV['KOOLIO_MAILER_DOMAIN'] %>'
+MAILER_USERNAME: '<%= ENV['KOOLIO_MAILER_USERNAME'] %>'
+MAILER_PASSWORD: '<%= ENV['KOOLIO_MAILER_PASSWORD'] %>'
+```
