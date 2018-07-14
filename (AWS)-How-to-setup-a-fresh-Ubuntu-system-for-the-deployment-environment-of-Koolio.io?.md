@@ -371,6 +371,28 @@ sudo service unicorn_appname start
 ```
 Now your Rails application's production environment is running under Unicorn, and it's listening on the `shared/sockets/unicorn.socksocket`. Before your application will be accessible to an outside user, you must set up the Nginx reverse proxy.
 
+(**new tip**) One thing that drove me crazy is the error message `unicorn_koolio[2162]: -su: /usr/local/bin/bundle: /usr/bin/ruby2.3: bad interpreter: No such file or directory`:
+```
+sudo service unicorn_koolio status 
+● unicorn_koolio.service - LSB: starts the unicorn app server
+   Loaded: loaded (/etc/init.d/unicorn_koolio; bad; vendor preset: enabled)
+   Active: failed (Result: exit-code) since Sat 2018-07-14 08:44:33 UTC; 21min ago
+     Docs: man:systemd-sysv-generator(8)
+  Process: 2162 ExecStart=/etc/init.d/unicorn_koolio start (code=exited, status=126)
+
+Jul 14 08:44:33 ip-172-31-94-85 systemd[1]: Starting LSB: starts the unicorn app server...
+Jul 14 08:44:33 ip-172-31-94-85 unicorn_koolio[2162]: Starting koolio
+Jul 14 08:44:33 ip-172-31-94-85 su[2163]: Successful su for ubuntu by root
+Jul 14 08:44:33 ip-172-31-94-85 su[2163]: + ??? root:ubuntu
+Jul 14 08:44:33 ip-172-31-94-85 su[2163]: pam_unix(su:session): session opened for user ubuntu by (uid=0)
+Jul 14 08:44:33 ip-172-31-94-85 unicorn_koolio[2162]: -su: /usr/local/bin/bundle: /usr/bin/ruby2.3: bad interpreter: No such file or directory
+Jul 14 08:44:33 ip-172-31-94-85 systemd[1]: unicorn_koolio.service: Control process exited, code=exited status=126
+Jul 14 08:44:33 ip-172-31-94-85 systemd[1]: Failed to start LSB: starts the unicorn app server.
+Jul 14 08:44:33 ip-172-31-94-85 systemd[1]: unicorn_koolio.service: Unit entered failed state.
+Jul 14 08:44:33 ip-172-31-94-85 systemd[1]: unicorn_koolio.service: Failed with result 'exit-code'.
+```
+This is probably due to the installation of rbenv. But there's no way to tell. Even though I edited the `~/.bashrc` for root and ran `rbenv rehash` as root (I even tried running `bundle` as root and it works), this error message still occurs. What to do?
+
 ## Install and Configure Nginx
 
 Install Nginx using apt-get:
