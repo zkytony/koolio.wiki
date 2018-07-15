@@ -466,6 +466,71 @@ Add `CNAME` records for `www` with `hostname` equal to your domain. The `CNAME` 
 
 (subdomains are supported in the codebase but not in the DNS records, for now.)
 
+## Employ HTTPS using Let's Encrypt
+Follow these two tutorials from Digital Ocean:
+* [Initial server setup with Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04)
+* [How to secure Nginx with Let's Encrypt on Ubuntu 16.04]https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04
+The process was smooth. First I added OpenSSH and NginX Full to the allow list for `ufw` firewall,
+```
+$ sudo ufw allow OpenSSH
+$ sudo ufw allow 'Nginx Full'
+$ sudo ufw enable  # if not yet
+$ sudo ufw status
+Status: active
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW       Anywhere                  
+Nginx Full                 ALLOW       Anywhere                  
+OpenSSH (v6)               ALLOW       Anywhere (v6)             
+Nginx Full (v6)            ALLOW       Anywhere (v6)
+```
+
+Then I installed Certbot 
+```
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update
+sudo apt-get install python-certbot-nginx
+```
+Make a small change in the `/etc/nginx/sites-available/default` (Nginx configuration for koolio). Replace the `server_name` in the `server` block with the following:
+```
+server_name koolio.io www.koolio.io;
+```
+Reload Nginx by
+```
+sudo systemctl reload nginx
+```
+Now, to obtain SSL Certificate, run
+```
+sudo certbot --nginx -d koolio.io -d www.koolio.io
+```
+After going through an interactive process, I get:
+```
+-----------------------------------------------------------------------
+Congratulations! You have successfully enabled https://koolio.io and
+https://www.koolio.io
+
+You should test your configuration at:
+https://www.ssllabs.com/ssltest/analyze.html?d=koolio.io
+https://www.ssllabs.com/ssltest/analyze.html?d=www.koolio.io
+-----------------------------------------------------------------------
+
+IMPORTANT NOTES:
+ - Congratulations! Your certificate and chain have been saved at:
+   /etc/letsencrypt/live/koolio.io/fullchain.pem
+   Your key file has been saved at:
+   /etc/letsencrypt/live/koolio.io/privkey.pem
+   Your cert will expire on 2018-10-13. To obtain a new or tweaked
+   version of this certificate in the future, simply run certbot again
+   with the "certonly" option. To non-interactively renew *all* of
+   your certificates, run "certbot renew"
+ - If you like Certbot, please consider supporting our work by:
+
+   Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+   Donating to EFF:                    https://eff.org/donate-le
+``` 
+**Important:** Make sure to include a rule for `HTTPS` in the security group configuration for the EC2 instance.
+
 ## Conclusion
 
 Congratulations! You have deployed the production environment of your Ruby on Rails application using Nginx and Unicorn.
