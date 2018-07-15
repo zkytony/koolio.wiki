@@ -458,6 +458,14 @@ AWS_S3_BUCKET: <%= ENV['KOOLIO_AWS_S3_BUCKET'] %>
 AWS_S3_BUCKET_REGION: <%= ENV['KOOLIO_AWS_S3_BUCKET_REGION'] %>
 ```
 
+## Use your domain
+
+For Gandi, choose the domain that you want for Koolio ([koolio.io](koolio.io), of course). Go to the settings for **DNS Records**, where you see the configurations for the name server that hosts your domain. Replace the `IPv4` value in the `A` record with the Elastic IP (or public IP) associated with your EC2 instance.
+
+Add `CNAME` records for `www` with `hostname` equal to your domain. The `CNAME` record acts as an alias and will direct `www.koolio.io` to `koolio.io`.
+
+(subdomains are supported in the codebase but not in the DNS records, for now.)
+
 ## Conclusion
 
 Congratulations! You have deployed the production environment of your Ruby on Rails application using Nginx and Unicorn.
