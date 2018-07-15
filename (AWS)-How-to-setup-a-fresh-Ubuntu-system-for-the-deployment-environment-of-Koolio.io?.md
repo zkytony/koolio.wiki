@@ -424,6 +424,40 @@ http://server_public_IP/tasks
 ```
 You should see the same page that you saw the first time you tested your application, but now it's being served through Nginx and Unicorn.
 
+## Use AWS S3 for cloud storage
+### Create Bucket
+1. Go to AWS console
+2. Go to S3
+3. Create bucket. Follow the wizard (no special setting required). Name the bucket nicely.
+4. Pay attention to the region. For a mapping from region name (e.g. US East (N. Virginia) to their zone name (e.g. us-east-1), see [here](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html).
+### Obtain access key
+1. Go to AWS console.
+2. Go to [IAM](https://console.aws.amazon.com/iam/home?region=us-east-1#/home)
+3. Go to Users in the left panel.
+4. Click **Add User**
+5. Enter username
+6. Select **Programmatic access**
+7. Click **Next, Permissions**
+8. Select **Attach existing policies directly**
+9. Select **AmazonS3FullAccess** policy
+10. Click **Next, Review**. Then, click **Create user**
+11. In the Success page, click **Download csv**. This file is important, and it will be provided only once. Access key id, secret access key are inside.
+### Add configuration to the rails app
+In `.rbenv-vars`, add the following environment variables:
+```python
+KOOLIO_AWS_ACCESS_KEY_ID=access_key_id
+KOOLIO_AWS_SECRET_ACCESS_KEY=secret_access_key
+KOOLIO_AWS_S3_BUCKET=bucket_name
+KOOLIO_AWS_S3_BUCKET_REGION=region_name
+```
+In `config/local_env.yml`, copy and paste the following
+```
+AWS_ACCESS_KEY_ID: <%= ENV['KOOLIO_AWS_ACCESS_KEY_ID'] %>
+AWS_SECRET_ACCESS_KEY: <%= ENV['KOOLIO_AWS_SECRET_ACCESS_KEY'] %>
+AWS_S3_BUCKET: <%= ENV['KOOLIO_AWS_S3_BUCKET'] %>
+AWS_S3_BUCKET_REGION: <%= ENV['KOOLIO_AWS_S3_BUCKET_REGION'] %>
+```
+
 ## Conclusion
 
 Congratulations! You have deployed the production environment of your Ruby on Rails application using Nginx and Unicorn.
