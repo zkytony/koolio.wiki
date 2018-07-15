@@ -469,7 +469,8 @@ Add `CNAME` records for `www` with `hostname` equal to your domain. The `CNAME` 
 ## Employ HTTPS using Let's Encrypt
 Follow these two tutorials from Digital Ocean:
 * [Initial server setup with Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04)
-* [How to secure Nginx with Let's Encrypt on Ubuntu 16.04]https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04
+* [How to secure Nginx with Let's Encrypt on Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04)
+
 The process was smooth. First I added OpenSSH and NginX Full to the allow list for `ufw` firewall,
 ```
 $ sudo ufw allow OpenSSH
