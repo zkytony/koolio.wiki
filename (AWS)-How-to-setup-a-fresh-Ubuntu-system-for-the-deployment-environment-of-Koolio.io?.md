@@ -430,4 +430,29 @@ Congratulations! You have deployed the production environment of your Ruby on Ra
 If you are looking to improve your production Rails application deployment, you should check out our tutorial series on How To Use Capistrano to Automate Deployments. The series is based on CentOS, but it should still be helpful in automating your deployments.
 
 # Troubleshooting
-## "getaddrinfo: Name or service not known" when sending e-mail
+## "getaddrinfo: Name or service not known" when sending e-mail, or problem with uploading files to AWS S3
+Make sure that the `config/local_env.yml` and `config/general.yml` are loaded as ERB, otherwise the environment variables stored in `~/.rbenv-vars` won't be loaded. To read them as ERB, in the `config/application.rb`, have the following lines:
+```ruby
+config.before_configuration do
+  env_file = File.join(Rails.root, 'config', 'local_env.yml')
+  if File.exists?(env_file)
+    erb_obj = ERB.new(File.read(env_file))
+    YAML.load(erb_obj.result).each do |key, value|
+        ENV[key.to_s] = value
+    end
+  end
+
+  env_file = File.join(Rails.root, 'config', 'general.yml')
+  if File.exists?(env_file)
+    erb_obj = ERB.new(File.read(env_file))
+    YAML.load(erb_obj.result).each do |key, value|
+        if key.to_s == "STORAGE_TYPE"
+          if value != "fog" && value != "file"
+            raise "STORAGE_TYPE must be fog or file. Given: #{value}"
+          end
+        end
+        ENV[key.to_s] = value
+    end
+  end
+end
+```
